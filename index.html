@@ -1068,15 +1068,17 @@ function draw() {
         b.append(span);
       }
 
-      if (rank === 1) {
+     /* ZEILENNUMMERN 1 BIS 8 */
 
-        const c = document.createElement("span");
+if (f === 0) {
 
-        c.className = "coord";
-        c.textContent = files[f];
+  const rankLabel = document.createElement("span");
 
-        b.append(c);
-      }
+  rankLabel.className = "rank-coord";
+  rankLabel.textContent = rank;
+
+  b.append(rankLabel);
+}
 
       b.addEventListener(
         "click",
