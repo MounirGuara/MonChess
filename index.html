@@ -296,6 +296,31 @@ select {
     font-size: 26px;
   }
 
+  /* ZEILENNUMMERN 1 BIS 8 */
+
+.rank-coord {
+  position: absolute;
+  top: 4px;
+  left: 5px;
+
+  font-size: clamp(9px, 1.5cqw, 13px);
+  font-weight: bold;
+  line-height: 1;
+
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Kontrast je nach Feldfarbe */
+
+.sq.light .rank-coord {
+  color: #526e5c;
+}
+
+.sq.dark .rank-coord {
+  color: #f4f1df;
+}
+
 }
 </style>
 </head>
