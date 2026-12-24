@@ -38,6 +38,7 @@ header {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
+  gap: 12px;
 }
 
 h1 {
@@ -58,6 +59,7 @@ h1 span {
   padding: 10px;
   border-radius: 20px;
   color: #e8ce87;
+  white-space: nowrap;
 }
 
 .layout {
@@ -78,13 +80,10 @@ h1 span {
 
 .board {
   display: grid;
-
   grid-template-columns: repeat(8, minmax(0, 1fr));
   grid-template-rows: repeat(8, minmax(0, 1fr));
-
   width: 100%;
   aspect-ratio: 1 / 1;
-
   overflow: hidden;
   border-radius: 6px;
 }
@@ -93,7 +92,6 @@ h1 span {
 
 .sq {
   position: relative;
-
   display: flex;
   align-items: center;
   justify-content: center;
@@ -108,7 +106,6 @@ h1 span {
   border: none;
 
   aspect-ratio: 1 / 1;
-
   font-size: 9.5cqw;
   line-height: 1;
 
@@ -139,6 +136,7 @@ h1 span {
   aspect-ratio: 1;
   border-radius: 50%;
   background: #244a3970;
+  pointer-events: none;
 }
 
 .sq.capture::after {
@@ -148,9 +146,10 @@ h1 span {
   aspect-ratio: 1;
   border: 5px solid #bd7e4c99;
   border-radius: 50%;
+  pointer-events: none;
 }
 
-/* FIGUREN */
+/* SCHACHFIGUREN */
 
 .piece {
   position: relative;
@@ -180,16 +179,46 @@ h1 span {
   text-shadow: 0 1px 1px #ffffff80;
 }
 
-/* KOORDINATEN */
+/* BUCHSTABEN A BIS H */
 
 .coord {
   position: absolute;
   bottom: 3px;
   right: 4px;
-  font-size: 10px;
-  font-weight: bold;
-  color: #223d32;
-  opacity: 0.7;
+
+  font-size: 10px !important;
+  font-weight: 700;
+  line-height: 1;
+
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ZAHLEN 1 BIS 8 */
+
+.rank-coord {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+
+  font-size: 10px !important;
+  font-weight: 700;
+  line-height: 1;
+
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* KOORDINATENFARBEN */
+
+.sq.light .coord,
+.sq.light .rank-coord {
+  color: #526e5c;
+}
+
+.sq.dark .coord,
+.sq.dark .rank-coord {
+  color: #f4f1df;
 }
 
 /* SEITENLEISTE */
@@ -279,7 +308,6 @@ select {
 /* SMARTPHONE */
 
 @media (max-width: 790px) {
-
   .layout {
     grid-template-columns: 1fr;
   }
@@ -295,32 +323,6 @@ select {
   h1 {
     font-size: 26px;
   }
-
-  /* ZEILENNUMMERN 1 BIS 8 */
-
-.rank-coord {
-  position: absolute;
-  top: 4px;
-  left: 5px;
-
-  font-size: clamp(9px, 1.5cqw, 13px);
-  font-weight: bold;
-  line-height: 1;
-
-  z-index: 2;
-  pointer-events: none;
-}
-
-/* Kontrast je nach Feldfarbe */
-
-.sq.light .rank-coord {
-  color: #526e5c;
-}
-
-.sq.dark .rank-coord {
-  color: #f4f1df;
-}
-
 }
 </style>
 </head>
@@ -335,27 +337,25 @@ select {
     <p class="sub">Dein modernes Schachspiel</p>
   </div>
 
-  <span class="badge">Version 1.1</span>
+  <span class="badge">Version 1.2</span>
 </header>
 
 <div class="layout">
 
 <main>
-
   <div class="topline">
     <strong>Schwarz</strong>
     <span id="modeLabel">Lokales Spiel</span>
   </div>
 
   <div class="boardbox">
-    <div id="board" class="board"></div>
+    <div id="board" class="board" aria-label="Schachbrett"></div>
   </div>
 
   <div class="topline bottomline">
     <strong>Weiß</strong>
     <span>♔ ♕ ♖ ♗ ♘ ♙</span>
   </div>
-
 </main>
 
 <aside class="panel">
@@ -364,7 +364,6 @@ select {
 
   <div class="group">
     <label for="mode">Spielmodus</label>
-
     <select id="mode">
       <option value="local">👥 Zwei Spieler (lokal)</option>
       <option value="ai">🤖 Gegen Computer</option>
@@ -372,37 +371,31 @@ select {
   </div>
 
   <div class="group" id="levelGroup" hidden>
-
     <label for="level">Computer-Schwierigkeit</label>
-
     <select id="level">
       <option value="easy">Anfänger</option>
       <option value="medium">Fortgeschritten</option>
       <option value="hard">Schwer</option>
     </select>
-
   </div>
 
-  <div class="status" id="status">
+  <div class="status" id="status" aria-live="polite">
     Weiß ist am Zug
   </div>
 
-  <button class="action" id="newGame">
+  <button class="action" id="newGame" type="button">
     ↻ Neue Partie
   </button>
 
-  <button class="action secondary" id="undo">
+  <button class="action secondary" id="undo" type="button">
     ↶ Zug zurücknehmen
   </button>
 
   <div class="group" style="margin-top:20px">
-
     <label>Zugverlauf</label>
-
     <div class="moves" id="moves">
       Noch keine Züge.
     </div>
-
   </div>
 
   <p class="hint">
@@ -1054,6 +1047,8 @@ function draw() {
         )
       );
 
+      /* SCHACHFIGUR */
+
       if (p) {
 
         const span = document.createElement("span");
@@ -1068,30 +1063,30 @@ function draw() {
         b.append(span);
       }
 
-/* Zahlen 1 bis 8 */
+      /* BUCHSTABEN A BIS H */
 
-.rank-coord {
-  position: absolute;
-  top: 3px;
-  left: 4px;
+      if (rank === 1) {
 
-  font-size: 10px !important;
-  font-weight: 700;
-  line-height: 1;
+        const c = document.createElement("span");
 
-  z-index: 2;
-  pointer-events: none;
-}
+        c.className = "coord";
+        c.textContent = files[f];
 
-/* Gleiche Farben wie die Buchstaben */
+        b.append(c);
+      }
 
-.sq.light .rank-coord {
-  color: #223d32;
-}
+      /* ZAHLEN 1 BIS 8 */
 
-.sq.dark .rank-coord {
-  color: #223d32;
-}
+      if (f === 0) {
+
+        const rankLabel =
+          document.createElement("span");
+
+        rankLabel.className = "rank-coord";
+        rankLabel.textContent = rank;
+
+        b.append(rankLabel);
+      }
 
       b.addEventListener(
         "click",
