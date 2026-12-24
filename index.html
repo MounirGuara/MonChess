@@ -1068,16 +1068,29 @@ function draw() {
         b.append(span);
       }
 
-     /* ZEILENNUMMERN 1 BIS 8 */
+/* Zahlen 1 bis 8 */
 
-if (f === 0) {
+.rank-coord {
+  position: absolute;
+  top: 3px;
+  left: 4px;
 
-  const rankLabel = document.createElement("span");
+  font-size: 10px !important;
+  font-weight: 700;
+  line-height: 1;
 
-  rankLabel.className = "rank-coord";
-  rankLabel.textContent = rank;
+  z-index: 2;
+  pointer-events: none;
+}
 
-  b.append(rankLabel);
+/* Gleiche Farben wie die Buchstaben */
+
+.sq.light .rank-coord {
+  color: #223d32;
+}
+
+.sq.dark .rank-coord {
+  color: #223d32;
 }
 
       b.addEventListener(
