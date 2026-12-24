@@ -150,6 +150,7 @@ h1 span {
 }
 
 /* SCHACHFIGUREN */
+/* EINHEITLICHE SCHACHFIGUREN */
 
 .piece {
   position: relative;
@@ -162,17 +163,29 @@ h1 span {
   width: 100%;
   height: 100%;
 
+  font-family: "DejaVu Sans", sans-serif;
+  font-size: 9.5cqw;
+  font-weight: normal;
+  line-height: 1;
+
+  font-variant-emoji: text;
+
   user-select: none;
   pointer-events: none;
 }
 
+/* WEISSE FIGUREN */
+
 .piece.white {
   color: #fff9e6;
+
   text-shadow:
     0 2px 3px #1a2929,
     1px 0 2px #1a2929,
     -1px 0 2px #1a2929;
 }
+
+/* SCHWARZE FIGUREN */
 
 .piece.black {
   color: #182a26;
